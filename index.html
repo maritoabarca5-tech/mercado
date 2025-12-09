@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mercado Local — Inicio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Mercado<span class="accent">Local</span></a>
+
+      <nav class="nav">
+        <a href="#categorias">Categorías</a>
+        <a href="#destacados">Destacados</a>
+        <a href="login.html" class="btn btn-link">Iniciar sesión</a>
+        <a href="register.html" class="btn btn-link">Crear cuenta</a>
+        <a href="create_store.html" class="btn btn-primary">Crear tienda</a>
+
+        <!-- Carrito: muestra badge y abre panel -->
+        <button id="cartBtnHeader" class="btn btn-link cart-btn" aria-label="Abrir carrito">
+          🛒 <span id="cartCount">0</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="hero container">
+      <h1>Conecta con emprendimientos de tu zona</h1>
+      <p class="lead">Busca productos, contacta al vendedor directamente y apoya lo local.</p>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Buscar por producto o tienda..." aria-label="buscar">
+        <button id="searchBtn" class="btn btn-search">Buscar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="categorias" class="section">
+      <h2 class="section-title">Categorías</h2>
+      <div class="categories">
+        <div class="cat">Comida</div>
+        <div class="cat">Moda</div>
+        <div class="cat">Hogar</div>
+        <div class="cat">Belleza</div>
+        <div class="cat">Servicios</div>
+      </div>
+    </section>
+
+    <section id="destacados" class="section">
+      <h2 class="section-title">Emprendimientos destacados</h2>
+      <div class="grid">
+        <!-- Card 1 -->
+        <article class="card">
+          <img src="https://picsum.photos/seed/1/800/500" alt="Foto producto">
+          <div class="card-body">
+            <h3 class="card-title">Panadería El Buen Horno</h3>
+            <p class="muted">Pan artesanal — 2 km</p>
+            <div class="card-actions">
+              <a class="btn btn-sm" href="store.html" data-store="Panadería El Buen Horno">Ver tienda</a>
+              <button class="btn btn-ghost" onclick="contactAll('50412345678')">Contactar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card">
+          <img src="https://picsum.photos/seed/2/800/500" alt="Foto producto">
+          <div class="card-body">
+            <h3 class="card-title">Taller de Cerámica Luna</h3>
+            <p class="muted">Cerámica hecha a mano — 1.5 km</p>
+            <div class="card-actions">
+              <a class="btn btn-sm" href="store.html" data-store="Taller de Cerámica Luna">Ver tienda</a>
+              <button class="btn btn-ghost" onclick="contactAll('50487654321')">Contactar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card">
+          <img src="https://picsum.photos/seed/3/800/500" alt="Foto producto">
+          <div class="card-body">
+            <h3 class="card-title">Moda Urbana</h3>
+            <p class="muted">Ropa y accesorios — 3.2 km</p>
+            <div class="card-actions">
+              <a class="btn btn-sm" href="store.html" data-store="Moda Urbana">Ver tienda</a>
+              <button class="btn btn-ghost" onclick="contactAll('50455555555')">Contactar</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2025 Mercado Local</div>
+      <div class="socials">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART SLIDE PANEL -->
+  <aside id="cartPanel" class="cart-panel hidden" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Tu carrito</h3>
+      <button id="closeCartPanel" class="btn btn-ghost">Cerrar</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <strong id="cartTotal">$0.00</strong></div>
+      <div class="cart-actions">
+        <a href="cart.html" class="btn btn-outline">Ver carrito</a>
+        <button id="checkoutBtn" class="btn btn-primary">Pagar</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL: aviso al salir de tienda -->
+  <div id="leaveStoreModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Has seleccionado productos de esta tienda</h3>
+      <p id="leaveStoreText">Tienes productos en el carrito de <strong id="leaveStoreName"></strong>.</p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:12px;">
+        <button id="goToCartBtn" class="order-button">Ver carrito</button>
+        <button id="dismissLeaveModal" class="btn btn-outline">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

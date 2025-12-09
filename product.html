@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Producto — Mercado Local</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header small">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Mercado<span class="accent">Local</span></a>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="login.html" class="btn btn-link">Iniciar sesión</a>
+        <a href="create_store.html" class="btn btn-primary">Crear tienda</a>
+        <button id="cartBtnHeader3" class="btn btn-link cart-btn">🛒 <span id="cartCountHeader3">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container product-page">
+    <div class="product-horizontal">
+      <div class="product-left">
+        <img src="https://picsum.photos/seed/prod/1000/800" alt="producto" class="product-main-image">
+      </div>
+
+      <div class="product-right">
+        <h1 class="product-title">Pan Integral</h1>
+        <p class="muted">Pan artesanal — 500 g</p>
+        <p class="price">$1.50</p>
+        <p>Delicioso pan integral hecho con masa madre y horneado al momento. Ideal para desayunos.</p>
+
+        <div style="display:flex;gap:10px;margin-bottom:12px;">
+          <button class="btn btn-primary" onclick="addToCart({
+            id: 'pan-integral-single',
+            name: 'Pan Integral (producto)',
+            price: 1.50,
+            image: 'https://picsum.photos/seed/prod/1000/800',
+            store: 'Panadería El Buen Horno'
+          })">Añadir al carrito</button>
+
+          <button class="btn btn-outline" onclick="openWhatsApp('50412345678', 'Hola, quiero información sobre el Pan Integral')">Contactar</button>
+        </div>
+
+        <form class="order-form">
+          <label>Nombre completo</label>
+          <input type="text" placeholder="Tu nombre" required />
+
+          <label>Teléfono</label>
+          <input type="tel" placeholder="7123-4567" required />
+
+          <label>Cantidad</label>
+          <input type="number" min="1" value="1" required />
+
+          <label>Dirección de entrega</label>
+          <textarea placeholder="Colonia, calle, número..." required></textarea>
+
+          <label>Notas</label>
+          <textarea placeholder="Sin cebolla, dejar en portón..."></textarea>
+
+          <button type="submit" class="order-button">Enviar pedido</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- modal -->
+  <div id="orderModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>¡Pedido enviado!</h2>
+      <p>Se envió el pedido (simulado). El vendedor ha sido notificado.</p>
+      <button id="closeModal" class="order-button">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- CART SLIDE PANEL -->
+  <aside id="cartPanel" class="cart-panel hidden" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Tu carrito</h3>
+      <button id="closeCartPanel3" class="btn btn-ghost">Cerrar</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <strong id="cartTotal">$0.00</strong></div>
+      <div class="cart-actions">
+        <a href="cart.html" class="btn btn-outline">Ver carrito</a>
+        <button id="checkoutBtn3" class="btn btn-primary">Pagar</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

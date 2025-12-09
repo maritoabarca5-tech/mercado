@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crear tienda — Mercado Local</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header small">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Mercado<span class="accent">Local</span></a>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="login.html" class="btn btn-link">Iniciar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Crear tu tienda</h1>
+    <form id="createStoreForm" class="create-store-form">
+      <label>Nombre del emprendimiento</label>
+      <input type="text" id="storeName" required>
+
+      <label>Rubro</label>
+      <input type="text" id="storeCategory" required>
+
+      <label>Teléfono</label>
+      <input type="tel" id="storePhone" required>
+
+      <label>Logo (URL)</label>
+      <input type="url" id="storeLogo" placeholder="https://..." required>
+
+      <label>Portada (URL)</label>
+      <input type="url" id="storeCover" placeholder="https://..." required>
+
+      <label>Número de DUI (solo números)</label>
+      <input type="text" id="duiNumber" placeholder="Ej: 01234567" required>
+
+      <div class="dui-note muted">El número de DUI solo será usado para verificar edad (simulado) y no será guardado en esta demo.</div>
+
+      <button type="submit" class="order-button">Enviar solicitud de tienda</button>
+    </form>
+
+    <div id="createResult" class="create-result hidden"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

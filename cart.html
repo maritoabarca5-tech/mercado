@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carrito — Mercado Local</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header small">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Mercado<span class="accent">Local</span></a>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="login.html" class="btn btn-link">Iniciar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Tu carrito</h1>
+
+    <div id="cartItems" class="cart-items page"></div>
+
+    <div class="cart-summary">
+      <h3>Total: <span id="cartTotal">$0.00</span></h3>
+      <div style="display:flex;gap:12px;">
+        <button id="checkoutPageBtn" class="btn btn-primary">Pagar</button>
+        <button id="clearCartBtn" class="btn btn-outline">Vaciar carrito</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // render al cargar
+    document.addEventListener('DOMContentLoaded', function(){ renderCartItems(); updateCartCount(); });
+  </script>
+</body>
+</html>
